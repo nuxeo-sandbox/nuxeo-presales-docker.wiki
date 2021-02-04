@@ -38,3 +38,7 @@ Finally, run nx new to rebuild your container, which will install the new packag
 ## Where can I find nuxeoctl?
 You probably don’t need to use nuxeoctl at all.  Make sure you’re updating the ${COMPOSE_DIR}/.env file with the packages you’d like to use.  If, in the case you do need to use nuxeoctl, start a shell with Nuxeo: nuxeo 
 The command will start a Bash shell inside the Nuxeo container where you can run nuxeoctl commands.
+
+---
+
+Next: [[I'm having a problem|Troubleshooting]]
