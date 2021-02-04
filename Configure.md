@@ -20,6 +20,16 @@ The environment file (.env) is generated for your project.  The contents of the 
 
 Additional environment variables are documented on the [upstream Nuxeo image](https://github.com/nuxeo/nuxeo/tree/master/docker).
 
+## Adding configuration to `nuxeo.conf`
+
+As part of the project bootstrap process, a `conf` directory will be created with both `core.conf` and `system.conf`.  Modify either file as necessary.  The original `core.conf` file will be preserved inside the `conf.d` directory if you need to reset the contents.
+
+The repository also provides several additional configuration files in the `examples` directory.  The `debug.conf` file contains the extensions required to enable remote debug access for the Nuxeo platform.  Simply copy `examples/debug.conf` to the `conf` directory and uncomment the appropriate debug options.  Then use the `nx new` alias to recreate your container and begin debugging.
+
+The `mail.conf` configuration provides the `nuxeo.conf` keys required to set up mail.  A localhost installation probably doesn't need mail, so this serves as an example of how you would enable mail in a cloud environment.
+
+Configuration files are appended to the container's `nuxeo.conf` once they have been sorted alphanumerically.  For example, if I had 3 files named zebra.conf 0_insight.conf and apple.conf in the `conf` directory, they would be appended in the order: 0_insight.conf, apple.conf, zebra.conf.  Anything in zebra.conf would override matching configuration values in any other file, including the default nuxeo.conf.
+
 ## Modifying docker-compose.yml
 
 You may also choose to directly modify `docker-compose.yml`; however, you may have to manually merge upstream changes if you use `git pull` to update your project repository.  We may make minor changes to support additional features and enhancements.  Please feel free to submit bugs or feature requests to https://github.com/nuxeo-sandbox/nuxeo-presales-docker/issues
