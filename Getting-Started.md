@@ -28,3 +28,7 @@ At this point, your configuration will be complete and the Nuxeo images will be
 downloaded and built.  _This may consume a lot of bandwidth and may take a bit of
 time_.  Please be patient.  At the end of the script, additional instructions will
 be displayed.
+
+---
+
+Next: [[Configure|Configure]]

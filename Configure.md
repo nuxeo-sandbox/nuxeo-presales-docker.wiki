@@ -33,3 +33,7 @@ Configuration files are appended to the container's `nuxeo.conf` once they have 
 ## Modifying docker-compose.yml
 
 You may also choose to directly modify `docker-compose.yml`; however, you may have to manually merge upstream changes if you use `git pull` to update your project repository.  We may make minor changes to support additional features and enhancements.  Please feel free to submit bugs or feature requests to https://github.com/nuxeo-sandbox/nuxeo-presales-docker/issues
+
+---
+
+Next: [[Commands|Commands]]
