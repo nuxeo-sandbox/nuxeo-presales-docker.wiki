@@ -8,6 +8,8 @@ The primary distribution channel for all releases, going forward, is via Docker 
 
 [[Configure|Configure]]
 
+[[Commands|Commands]]
+
 [[Frequently Asked Questions|FAQ]]
 
 [[Troubleshooting|Troubleshooting]]
