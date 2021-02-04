@@ -1,6 +1,6 @@
 ## Environment File
 
-The environment file (.env) is generated for your project.  The contents of the file are environment variables that are passed to the containers in the compose stack.  When you modify the environment file, make sure to re-create the container(s) impacted.  The alias command to auto re-build and re-create the containers for Nuxeo is `nx new`.
+The environment file (.env) is generated for your project.  The contents of the file are environment variables that are passed to the containers in the compose stack.  When you modify the environment file, make sure to re-create the container(s) impacted.  The [alias command](https://github.com/nuxeo-sandbox/nuxeo-presales-docker/wiki/Commands#command-aliases) to auto re-build and re-create the containers for Nuxeo is `nx new`.
 
 | Key | Description | Example Value |
 |-------------- | -------------- | -------------- |
