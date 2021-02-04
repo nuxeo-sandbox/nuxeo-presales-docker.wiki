@@ -8,3 +8,96 @@ build → up → (stop, start, restart) → down
 Once the stack is built, it can be brought to an ‘up' state, where all services are running.  Once the stack is ‘up’, it can be ‘stop’ped, ‘start’ed, or ‘restart’ed.  If you want to remove your services, you can use the ‘down’ command.  Additional services, such as ‘logs’ can be used to view the service logs.
 
 The stack is configured so that all services will be restarted on reboot.
+
+## Command Aliases
+
+The repository contains a set of convenient aliases that you can use to manage the stack.  We suggest adding the aliases defined in `alises.sh` to your local shell login script.  Caution: please be aware that these aliases may override or conflict with existing programs on your machine (such as `mongo`).  The following examples make use of the defined aliases.
+
+### Stack Services
+
+By default, the stack includes nuxeo, elasticsearch, mongodb, and kibana.  "Stack" operations will impact all of these containers.  Once the elasticsearch, mongo, and kibana services are brought up, it is usually not necessary to stop them.  In this case, use the `nx` command documented in the Nuxeo Service section to change the running state of the Nuxeo server.
+
+#### Build/create and start everything in the stack
+
+```shell
+$ stack up
+```
+
+#### Start existing services in the stack
+
+```shell
+$ stack start
+```
+
+#### Get the running status of the services in the stack.  Mongo, ElasticSearch, and Kibana should all report “healthy”
+
+```shell
+$ stack status
+```
+
+#### Tail on all of the service logs.  If you need a specific service, use one of the other service commands listed below.
+
+```shell
+$ stack logs
+```
+
+#### Stop all running services in the stack
+
+```shell
+$ stack stop
+```
+
+#### Restart all stopped or running services in the stack
+
+```shell
+$ stack restart
+```
+
+#### Remove all running or stopped containers - intermediate containers will be removed **Use with Caution**
+
+```shell
+$ stack down
+```
+
+#### This is an example of how to start a shell for a specific service - you must provide only one of nuxeo, mongo, elasticsearch, kibana for the **SERVICE** argument. The **COMMAND** should be bash or whatever shell you want to run.
+
+```shell
+$ stack exec SERVICE={nuxeo|mongo|elasticsearch|kibana} COMMAND=bash
+```
+
+#### Remove all containers, all volumes, and all configuration
+
+> USE WITH EXTREME CAUTION!
+> THIS WILL REMOVE ALL DATA FROM YOUR LOCAL INSTANCE
+
+
+```shell
+$ stack clean
+```
+
+
+### Nuxeo Service
+
+Lifecycle commands: `$ nx {up|start|stop|restart|down|build|logs|pull}`
+
+Remove the Nuxeo container: `$ nx rm`
+
+Rebuild the Nuxeo container with new/updated configuration: `$ nx new`
+
+Access the Nuxeo container shell: `$ nuxeo`
+
+Get Nuxeo logs: `$ nxl`
+
+Edit Nuxeo Environment (packages, etc): `$ nxenv`
+
+Edit system configuration (nuxeo.conf): `$ nxconf`
+
+### ElasticSearch Service
+
+Lifecycle commands: `$ es {start|stop|restart|down|rm|build|logs|pull}`
+
+### Mongo Service
+
+Start the mongo client: `$ mongo`
+
+Lifecycle commands: `$ mongodb {start|stop|restart|down|rm|logs|pull}`
