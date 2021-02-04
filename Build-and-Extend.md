@@ -3,3 +3,7 @@ The docker compose stack will build a custom image and include things like `ffmp
 One you make your changes to the Dockerfile, run `make build` to rebuild the docker image.  To start with your changes, run `make up` to bring up the container.
 
 Similarly, to extend the Elasticsearch image, edit the `es/Dockerfile` file to include more packages or setup instructions. Build elasticsearch `make build` and bring it up: `make up`.
+
+## Extend
+
+The upstream Nuxeo Docker image has several additional features to bake in existing packages.  Please see the upstream image README at: https://github.com/nuxeo/nuxeo/tree/master/docker
