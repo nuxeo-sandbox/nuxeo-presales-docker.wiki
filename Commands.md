@@ -75,18 +75,29 @@ $ stack exec SERVICE={nuxeo|mongo|elasticsearch|kibana} COMMAND=bash
 $ stack clean
 ```
 
+## Service Commands
+
+In addition to the `stack` commands documented above, there are also service-specific commands that act on a single container.  Most of the targets (up, down, build, etc.) are the same.  Additional commands are also available to retrieve Nuxeo logs, edit the environment / configuration, as well as open a bash shell.
 
 ### Nuxeo Service
 
+The Nuxeo container service prefix is `nx` and can be used to manage the container state.
+
 Lifecycle commands: `$ nx {up|start|stop|restart|down|build|logs|pull}`
+  `$ nx start` - start the Nuxeo container
+  `$ nx stop` - stop the Nuxeo container
+  `$ nx restart` - restart the Nuxeo container
+  `$ nx down` - destroy the Nuxeo container
+  `$ nx build` - build the Nuxeo container
+  `$ nx logs` - display the Nuxeo container logs
 
 Remove the Nuxeo container: `$ nx rm`
 
 Rebuild the Nuxeo container with new/updated configuration: `$ nx new`
 
-Access the Nuxeo container shell: `$ nuxeo`
+Access the Nuxeo container shell with `bash`: `$ nuxeo`
 
-Get Nuxeo logs: `$ nxl`
+Get Nuxeo logs: `$ nxl` (shortcut for `$ nx logs`)
 
 Edit Nuxeo Environment (packages, etc): `$ nxenv`
 
@@ -94,9 +105,13 @@ Edit system configuration (nuxeo.conf): `$ nxconf`
 
 ### ElasticSearch Service
 
+The ElasticSearch container service prefix is `es` and can be used to manage the container state.
+
 Lifecycle commands: `$ es {start|stop|restart|down|rm|build|logs|pull}`
 
 ### Mongo Service
+
+The Mongo container service prefix is `mongo` and can be used to manage the container state.  The alias for the mongo client is simply `mongo`.  This alias will start a client shell from within the mongo container.
 
 Start the mongo client: `$ mongo`
 
