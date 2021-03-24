@@ -111,7 +111,7 @@ Lifecycle commands: `$ es {start|stop|restart|down|rm|build|logs|pull}`
 
 ### Mongo Service
 
-The Mongo container service prefix is `mongo` and can be used to manage the container state.  The alias for the mongo client is simply `mongo`.  This alias will start a client shell from within the mongo container.
+The Mongo container service prefix is `mongodb` and can be used to manage the container state.  The alias for the mongo client is simply `mongo`.  This alias will start a client shell from within the mongo container.
 
 Start the mongo client: `$ mongo`
 
