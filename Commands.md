@@ -84,12 +84,12 @@ In addition to the `stack` commands documented above, there are also service-spe
 The Nuxeo container service prefix is `nx` and can be used to manage the container state.
 
 Lifecycle commands: `$ nx {up|start|stop|restart|down|build|logs|pull}`
-  `$ nx start` - start the Nuxeo container
-  `$ nx stop` - stop the Nuxeo container
-  `$ nx restart` - restart the Nuxeo container
-  `$ nx down` - destroy the Nuxeo container
-  `$ nx build` - build the Nuxeo container
-  `$ nx logs` - display the Nuxeo container logs
+- `$ nx start` - start the Nuxeo container
+- `$ nx stop` - stop the Nuxeo container
+- `$ nx restart` - restart the Nuxeo container
+- `$ nx down` - destroy the Nuxeo container
+- `$ nx build` - build the Nuxeo container
+- `$ nx logs` - display the Nuxeo container logs
 
 Remove the Nuxeo container: `$ nx rm`
 
