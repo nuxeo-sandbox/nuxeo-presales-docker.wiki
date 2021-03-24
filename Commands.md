@@ -95,7 +95,7 @@ Remove the Nuxeo container: `$ nx rm`
 
 Rebuild the Nuxeo container with new/updated configuration: `$ nx new`
 
-Access the Nuxeo container shell with `bash`: `$ nuxeo`
+Access the Nuxeo container shell with `bash`: `$ nxbash`
 
 Get Nuxeo logs: `$ nxl` (shortcut for `$ nx logs`)
 
