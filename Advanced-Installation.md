@@ -6,6 +6,7 @@ The `bootstrap.sh` script understands several environment variables when running
 |-------------- | -------------- | -------------- |
 | NX_STUDIO | The ID of your [Studio Project](https://connect.nuxeo.com/).  | my-studio-project |
 | NX_STUDIO_VERSION | The specific version of your project you'd like to use. | 0.0.0-SNAPSHOT  |
+| NUXEO_PACKAGES | A space-separated list of additional packages to install. | nuxeo-jsf-ui |
 | FQDN | The fully-qualified domain name of the installation host.  | localhost  |
 | IMAGE_TYPE | The upstream Nuxeo image type: LTS (use 'lts', all lowercase) or Cloud (use 'cloud', all lowercase).  | lts / cloud  |
 | WEBUI | Install WebUI package? | y / n |
