@@ -7,7 +7,7 @@ The `bootstrap.sh` script understands several environment variables when running
 | NX_STUDIO | The ID of your [Studio Project](https://connect.nuxeo.com/).  | my-studio-project |
 | NX_STUDIO_VERSION | The specific version of your project you'd like to use. | 0.0.0-SNAPSHOT  |
 | FQDN | The fully-qualified domain name of the installation host.  | localhost  |
-| IMAGE_TYPE | The upstream Nuxeo image type: LTS or Cloud.  | lts / cloud  |
+| IMAGE_TYPE | The upstream Nuxeo image type: LTS (use 'lts', all lowercase) or Cloud (use 'cloud', all lowercase).  | lts / cloud  |
 | WEBUI | Install WebUI package? | y / n |
 | STUDIO_USERNAME | Your [Studio](https://connect.nuxeo.com/) username. | username |
 | CREDENTIALS | Your [Studio](https://connect.nuxeo.com/) credentials.  It is **not advisable** to share this value.  Let the script prompt you for your credentials.  | s3cret |
