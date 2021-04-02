@@ -4,6 +4,8 @@ The primary distribution channel for all releases, going forward, is via Docker 
 
 [[Getting Started|Getting-Started]]
 
+[[Advanced Installation|Advanced-Installation]]
+
 [[Build and Extend|Build-and-Extend]]
 
 [[Configure|Configure]]
