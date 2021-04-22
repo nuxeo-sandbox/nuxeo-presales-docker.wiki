@@ -32,7 +32,10 @@ Create a directory named “nuxeo_packages” under `${COMPOSE_DIR}`.  Then add 
 - "./nuxeo_packages:/opt/nuxeo/packages"
  Any ZIP / package that you copy to `${COMPOSE_DIR}/nuxeo_packages` will now be available for installation inside the container. Then, edit the environment `${COMPOSE_DIR}/.env` (run `nxenv`) to add your custom ZIP package:
 
-`NUXEO_PACKAGES=/opt/nuxeo/packages/mypackage.zip`
+```
+NUXEO_PACKAGES=/opt/nuxeo/packages/mypackage.zip
+```
+
 Finally, run `nx new` to rebuild your container, which will install the new package.
 
 ## Where can I find nuxeoctl?
