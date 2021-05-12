@@ -42,6 +42,15 @@ Finally, run `nx new` to rebuild your container, which will install the new pack
 You probably don’t need to use `nuxeoctl` at all.  Make sure you’re updating the `${COMPOSE_DIR}/.env` file with the packages you’d like to use.  If, in the case you do need to use `nuxeoctl`, start a shell with Nuxeo: `nxbash` 
 The command will start a Bash shell inside the Nuxeo container where you can run nuxeoctl commands.
 
+## How do I use Nuxeo CLI `sync`?
+You need to map `nuxeo.war` from the container to a local folder. Edit the `docker-compose.yml` file and add this line to the `volumes` section for `nuxeo:
+
+```
+      - ./nuxeo_war:/opt/nuxeo/server/nxserver/nuxeo.war:rw
+```
+
+This will mount the local folder `nuxeo_war` as the `nuxeo.war` folder in the container. You can then use `nuxeo_war` in your `nuxeo sync` command as the `--dest` folder.
+
 ---
 
 Next: [[I'm having a problem|Troubleshooting]]
