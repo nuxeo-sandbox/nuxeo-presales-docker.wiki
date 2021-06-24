@@ -1,4 +1,4 @@
-There are several types of commands that can be used with the Docker server. Aliases have been created to make management of the services as easy as possible. When creating a new AWS instance, these aliases are stored in the `.profile` file of `ubuntu` user. Don't hesitate to look at it (you can also look in the [nuxeo-presales-docker](https://github.com/nuxeo-sandbox/nuxeo-presales-docker) GitHub repository of course)
+There are several types of commands that can be used with the Docker server. Aliases have been created to make management of the services as easy as possible. When creating a new AWS instance, these aliases are stored in the `.profile` file of `ubuntu` user. Don't hesitate to look at it (you can also look for the file in this `nuxeo-presales-docker` repository of course)
 
 ## Stack Lifecycle
 The Docker Compose stack has a lifecycle to manage the associated services.  Generically, the lifecycle follows the pattern:
