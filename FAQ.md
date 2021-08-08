@@ -43,7 +43,10 @@ You probably don’t need to use `nuxeoctl` at all.  Make sure you’re updating
 The command will start a Bash shell inside the Nuxeo container where you can run nuxeoctl commands.
 
 ## How do I use Nuxeo CLI `sync`?
-You need to map `nuxeo.war` from the container to a local folder. Edit the `docker-compose.yml` file and add this line to the `volumes` section for `nuxeo`:
+
+As of release `2.0.0` you can run `nuxeo sync configure` to set up the sync.
+
+For prior versions, you need to map `nuxeo.war` from the container to a local folder. Edit the `docker-compose.yml` file and add this line to the `volumes` section for `nuxeo`:
 
 ```
       - ./nuxeo_war:/opt/nuxeo/server/nxserver/nuxeo.war:rw
