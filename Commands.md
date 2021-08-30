@@ -108,8 +108,8 @@ Edit system configuration (nuxeo.conf): `$ nxconf`
 - `$ nxctl-start` starts Nuxeo
 - `$ nxctl-restart` restarts Nuxeo
 - `$ nxctl-mp-list` lists plugins
-- `$ nxctl-showconf` outputs all the configuration paraeters and their values
-- `$ nxctl-tail` is the exception to this list.? Not a `nuxeoctl` command, just tailing `server.log`.
+- `$ nxctl-showconf` outputs all the configuration parameters and their values
+- `$ nxctl-tail` is the exception to this list, not a `nuxeoctl` command, just tailing `server.log`.
 
 
 ### ElasticSearch Service
