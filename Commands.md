@@ -103,6 +103,15 @@ Edit Nuxeo Environment (packages, etc): `$ nxenv`
 
 Edit system configuration (nuxeo.conf): `$ nxconf`
 
+**Aliases to `nuxeoctl`** (see [this page](https://doc.nuxeo.com/nxdoc/nuxeoctl-and-control-panel-usage/) for details):
+- `$ nxctl-stop` stops Nuxeo
+- `$ nxctl-start` starts Nuxeo
+- `$ nxctl-restart` restarts Nuxeo
+- `$ nxctl-mp-list` lists plugins
+- `$ nxctl-showconf` outputs all the configuration paraeters and their values
+- `$ nxctl-tail` is the exception to this list.? Not a `nuxeoctl` command, just tailing `server.log`.
+
+
 ### ElasticSearch Service
 
 The ElasticSearch container service prefix is `es` and can be used to manage the container state.
