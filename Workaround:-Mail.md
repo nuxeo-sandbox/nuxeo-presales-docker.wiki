@@ -9,3 +9,5 @@ Add the following configuration to your `conf/system.conf` file:
 ```
 JAVA_OPTS=$JAVA_OPTS -Djava.security.properties=/docker-entrypoint-initnuxeo.d/java.security
 ```
+
+Then run `nx new` to pick up the changes.
