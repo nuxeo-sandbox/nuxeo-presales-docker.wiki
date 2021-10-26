@@ -1,6 +1,6 @@
 # Introduction
 
-There are several types of commands that can be used with this Docker-based Nuxeo stack, as defined in the [Makefile](Makefile). Aliases have been created to make management of the services as easy as possible. The aliases are defined in [aliases.sh](aliases.sh)
+There are several types of commands that can be used with this Docker-based Nuxeo stack, as defined in the [Makefile](https://github.com/nuxeo-sandbox/nuxeo-presales-docker/blob/master/Makefile). Aliases have been created to make management of the services as easy as possible. The aliases are defined in [aliases.sh](https://github.com/nuxeo-sandbox/nuxeo-presales-docker/blob/master/aliases.sh)
 
 # Stack Lifecycle
 
