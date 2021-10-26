@@ -8,7 +8,7 @@ The Docker Compose stack has a lifecycle to manage the associated services.  Gen
 
 build → up → (stop, start, restart) → down
 
-Once the stack is built, it can be brought to an ‘up' state, where all services are running.  Once the stack is ‘up’, it can be ‘stop’ped, ‘start’ed, or ‘restart’ed.  If you want to remove your services, you can use the ‘down’ command.  Additional services, such as ‘logs’ can be used to view the service logs.
+Once the stack is built, it can be brought to an `up' state, where all services are running.  Once the stack is `up’, it can be `stop’ped, `start’ed, or `restart’ed.  If you want to remove your services, you can use the `down’ command.  Additional services, such as `logs’ can be used to view the service logs.
 
 The stack is configured so that all services will be restarted on reboot.
 
