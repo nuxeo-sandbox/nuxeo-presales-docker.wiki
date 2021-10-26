@@ -45,29 +45,29 @@ In addition to the `stack` commands documented above, there are also service-spe
 
 The Nuxeo container service alias is `nx` and can be used to manage the container state.
 
-- `nx start` - start the Nuxeo container
-- `nx stop` - stop the Nuxeo container
-- `nx restart` - restart the Nuxeo container
-- `nx down` - destroy the Nuxeo container
-- `nx build` - build the Nuxeo image
-- `nx pull` - appears to do nothing useful as the image is custom
-- `nx rebuild` - pull and build the Nuxeo image (but fails because of above)
-- `nx logs` - display the Nuxeo container logs
-- `nx rm` - Remove the Nuxeo container
-- `nx new` - Rebuild the Nuxeo container with new/updated configuration
-- `nxbash` - open `bash` in Nuxeo container
-- `nx logs` or `nxl` - open/follow Nuxeo container logs
+* `nx start` - start the Nuxeo container
+* `nx stop` - stop the Nuxeo container
+* `nx restart` - restart the Nuxeo container
+* `nx down` - destroy the Nuxeo container
+* `nx build` - build the Nuxeo image
+* `nx pull` - appears to do nothing useful as the image is custom
+* `nx rebuild` - pull and build the Nuxeo image (but fails because of above)
+* `nx logs` - display the Nuxeo container logs
+* `nxl` - same as `nx logs`
+* `nx rm` - Remove the Nuxeo container
+* `nx new` - Rebuild the Nuxeo container with new/updated configuration
+* `nxbash` - open `bash` in Nuxeo container
 
 #### Aliases for `nuxeoctl`
 
 (see [this page](https://doc.nuxeo.com/nxdoc/nuxeoctl-and-control-panel-usage/) for details):
 
-- `nxctl-stop` - stops Nuxeo
-- `nxctl-start` - starts Nuxeo
-- `nxctl-restart` - restarts Nuxeo
-- `nxctl-mp-list` - lists plugins
-- `nxctl-showconf` - outputs all the configuration parameters and their values
-- `nxctl-tail` - is the exception to this list, not a `nuxeoctl` command, just tailing `server.log`.
+* `nxctl-stop` - stops Nuxeo
+* `nxctl-start` - starts Nuxeo
+* `nxctl-restart` - restarts Nuxeo
+* `nxctl-mp-list` - lists plugins
+* `nxctl-showconf` - outputs all the configuration parameters and their values
+* `nxctl-tail` - is the exception to this list, not a `nuxeoctl` command, just tailing `server.log`.
 
 
 ### ElasticSearch Service
