@@ -7,7 +7,6 @@ The environment file (.env) is generated for your project.  The contents of the 
 | APPLICATION_NAME | The name of your application, also your [Studio ID](https://connect.nuxeo.com/).  | nuxeo-solution |
 | NUXEO_IMAGE | The upstream image configured for your container (LTS or Cloud). | docker.packages.nuxeo.com/nuxeo/nuxeo:latest  |
 | NUXEO_DEV | Development mode: hot-reload and other debug functions are enabled when set to true.  | true / false  |
-| NUXEO_INSTALL_HOTFIX | Check for hotfix installs when the container starts.  | true / false  |
 | NUXEO_PORT | Host port for Nuxeo.  Use this port to connect to your instance (default: http://localhost:8080/). | 8080 |
 | NUXEO_PACKAGES | Space-separated list of [Nuxeo Marketplace](https://marketplace.nuxeo.com/) packages to install. | nuxeo-dam nuxeo-drive |
 | INSTALL_RPM | Additional RPMs to install within your container. | python3 |
