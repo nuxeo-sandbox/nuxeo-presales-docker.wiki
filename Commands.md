@@ -14,7 +14,7 @@ The stack is configured so that all services will be restarted on reboot.
 
 # Command Aliases
 
-The repository contains a set of convenient aliases that you can use to manage the stack.  We suggest adding the aliases defined in `alises.sh` to your local shell login script.  Caution: please be aware that these aliases may override or conflict with existing programs on your machine (such as `mongo`).
+The repository contains a set of convenient aliases that you can use to manage the stack.  We suggest adding the aliases defined in `aliases.sh` to your local shell login script.  Caution: please be aware that these aliases may override or conflict with existing programs on your machine (such as `mongo`).
 
 ## Stack Services
 
