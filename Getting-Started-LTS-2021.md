@@ -4,7 +4,7 @@ The easiest way to get started is to use the bootstrap script. Run the following
 in a terminal:
 
 ```shell
-bash -c "$(curl -fsSL https://raw.github.com/nuxeo-sandbox/nuxeo-presales-docker/master/bootstrap.sh)"
+bash -c "$(curl -fsSL https://raw.githubusercontent.com/nuxeo-sandbox/nuxeo-presales-docker/lts2021/bootstrap.sh)"
 ```
 
 # Requirements
