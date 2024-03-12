@@ -1,3 +1,21 @@
+## LTS 2021 on Apple Silicon
+
+If you see the following error when starting Nuxeo:
+
+```
+java.lang.InternalError: a fault occurred in a recent unsafe memory access operation in compiled Java code
+```
+
+Run the following to fix it:
+
+```
+docker run --privileged --rm tonistiigi/binfmt --uninstall \* && docker run --privileged --rm tonistiigi/binfmt --install all
+```
+
+NB: the alias `dockeremu` has been added to [aliases.sh](https://github.com/nuxeo-sandbox/nuxeo-presales-docker/blob/lts2021/aliases.sh) to handle the above.
+
+This needs to be done any time Docker is restarted.
+
 ## Remove JAR Names from Log Output
 
 Since LTS 2021 Nuxeo prints JAR file names in the log on each line. It makes the logs harder to read. You can disable this:
