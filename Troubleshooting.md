@@ -28,13 +28,13 @@ NB: there is an example `log4j2.xml` file in the `examples` folder that has thes
 
 ## Updating TLS Support for Mail
 
-Nuxeo Server defaults to using TSL1.1 for email, however TLS1.1 is disabled in Java 11 and later. Add this to your Nuxeo conf to fix it:
+Nuxeo Server defaults to using TLSv1.1 for email, however TLSv1.1 is disabled in Java 11 and later. Add this to your Nuxeo conf to fix it:
 
 ```
 mail.transport.ssl.protocol=TLSv1.2
 ```
 
-Old info preserved for posterity; AWS no longer allows TLS1.1 so this workaround doesn't work at all.
+Old info preserved for posterity; AWS no longer allows TLSv1.1 so this workaround doesn't work at all.
 
 Sending or receiving mail is broken with certain mail servers (e.g. AWS).  Currently, the mail service within Nuxeo supports TLSv1.1 but it is disabled in Java 11 and later. You may need to enable TLSv1.1 in these cases. To do so:
 
