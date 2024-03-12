@@ -2,7 +2,7 @@ With Nuxeo LTS 2021 the release strategy has evolved. There is an LTS release bu
 
 The primary distribution channel for all releases, going forward, is via Docker image. Thus it is ideal to align on Docker usage for local development.
 
-[[Getting Started|Getting-Started]]
+[[Getting Started for LTS 2021|Getting-Started-LTS-2021]]
 
 [[Advanced Installation|Advanced-Installation]]
 
