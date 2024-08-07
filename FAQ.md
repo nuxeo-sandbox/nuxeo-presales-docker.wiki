@@ -29,7 +29,9 @@ Copy the package ZIP file to `${COMPOSE_DIR}/init/` and modify the `${COMPOSE_DI
 
 Create a directory named “nuxeo_packages” under `${COMPOSE_DIR}`.  Then add a volume (around line 22 of docker-compose.yml) that maps the “nuxeo_packages” directory to “/opt/nuxeo/packages” inside the container (example below).
 
-- "./nuxeo_packages:/opt/nuxeo/packages"
+```yml
+  - "./nuxeo_packages:/opt/nuxeo/packages"
+```
  Any ZIP / package that you copy to `${COMPOSE_DIR}/nuxeo_packages` will now be available for installation inside the container. Then, edit the environment `${COMPOSE_DIR}/.env` (run `nxenv`) to add your custom ZIP package:
 
 ```
