@@ -4,26 +4,28 @@ There are several types of commands that can be used with this Docker-based Nuxe
 
 # Stack Lifecycle
 
-The Docker Compose stack has a lifecycle to manage the associated services.  Generically, the lifecycle follows the pattern:
+The Docker Compose stack has a lifecycle to manage the associated services. Generically, the lifecycle follows the pattern:
 
 build → up → (stop, start, restart) → down
 
-Once the stack is built, it can be brought to an `up` state, where all services are running.  Once the stack is `up`, it can be `stop`ped, `start`ed, or `restart`ed.  If you want to remove your services, you can use the `down` command.  Additional commands, such as `logs` can be used to view the service logs.
+Once the stack is built, it can be brought to an `up` state, where all services are running. Once the stack is `up`, it can be `stop`ped, `start`ed, or `restart`ed. If you want to remove your services, you can use the `down` command. Additional commands, such as `logs` can be used to view the service logs.
 
-The stack is configured so that all services will be restarted on reboot.
+The stack is configured so that all services will be restarted unless they were explicitly stopped.
 
 # Command Aliases
 
-The repository contains a set of convenient aliases that you can use to manage the stack.  We suggest adding the aliases defined in `aliases.sh` to your local shell login script.  Caution: please be aware that these aliases may override or conflict with existing programs on your machine (such as `mongo`).
+The repository contains a set of convenient aliases that you can use to manage the stack. We suggest adding the aliases defined in `aliases.sh` to your local shell login script. Caution: please be aware that these aliases may override or conflict with existing programs on your machine (such as `mongo`).
 
-## Stack Services
+## Stack Alias
 
-By default, the "stack" includes nuxeo, elasticsearch, mongodb, and kibana.  The `stack` alias will impact all of these containers.  Once the elasticsearch, mongo, and kibana services are brought up, it is usually not necessary to stop them.  In this case, use the `nx` alias, documented below in the [Nuxeo Service](#nuxeo-service) section to change the running state of the Nuxeo server.
+The "stack" contains containers for Nuxeo Server, OpenSearch, MongoDB, and OpenSearch Dashboards. The services are named `nuxeo`, `opensearch`, `mongo`, and `dashboards`.
+
+NB: the `stack` alias generally affects all services at once. E.g. `stack stop` stops all services. Most of the time we only want to mess with the `nuxeo` service, so you can use the `nx` alias instead (see [below](#nuxeo-service)).
 
 * `stack up` - Build/create and start everything in the stack
 * `stack start` - Start existing services in the stack
-* `stack status` - Get the running status of the services in the stack.  Mongo, ElasticSearch, and Kibana should all report “healthy”
-* `stack logs` - Tail on all of the service logs.  If you need a specific service, use one of the other service commands listed below.
+* `stack status` - Get the running status of the services in the stack. `mongo`, `opensearch`, and `dashboards` should all report “healthy”
+* `stack logs` - Tail on all of the service logs. If you need a specific service, use one of the other service commands listed below.
 * `stack stop` - Stop all running services in the stack
 * `stack restart` - Restart all stopped or running services in the stack
 * `stack down` - Remove all running or stopped containers - intermediate containers will be removed **Use with Caution**
@@ -31,15 +33,15 @@ By default, the "stack" includes nuxeo, elasticsearch, mongodb, and kibana.  The
 
 ### Example
 
-This is an example of how to start a shell for a specific service - you must provide only one of nuxeo, mongo, elasticsearch, kibana for the **SERVICE** argument. The **COMMAND** should be bash or whatever shell you want to run.
+This is an example of how to start a shell for a specific service - you must provide only one of `nuxeo`, `mongo`, `opensearch`, `dashboards` for the **SERVICE** argument. The **COMMAND** should be bash or whatever shell you want to run.
 
 ```shell
-stack exec SERVICE={nuxeo|mongo|elasticsearch|kibana} COMMAND=bash
+stack exec SERVICE={nuxeo|mongo|opensearch|dashboards} COMMAND=bash
 ```
 
 ## Individual Service Commands
 
-In addition to the `stack` commands documented above, there are also service-specific commands that act on a single container.  Most of the targets (up, down, build, etc.) are the same.  Additional commands are also available to retrieve Nuxeo logs, edit the environment / configuration, as well as open a bash shell.
+In addition to the `stack` alias documented above, there are also service-specific aliases that act on a single container. Most of the targets (`up`, `down`, `build`, etc.) are the same. Additional commands are also available to retrieve Nuxeo logs, edit the environment / configuration, as well as open a bash shell.
 
 ### Nuxeo Service
 
@@ -48,37 +50,30 @@ The Nuxeo container service alias is `nx` and can be used to manage the containe
 * `nx start` - start the Nuxeo container
 * `nx stop` - stop the Nuxeo container
 * `nx restart` - restart the Nuxeo container
-* `nx down` - destroy the Nuxeo container
+* `nx down` - remove anything created by `up` (containers, networks, etc.)
 * `nx build` - build the Nuxeo image
-* `nx pull` - appears to do nothing useful as the image is custom
-* `nx rebuild` - pull and build the Nuxeo image (but fails because of above)
-* `nx logs` - display the Nuxeo container logs
-* `nxl` - same as `nx logs`
-* `nx rm` - Remove the Nuxeo container
-* `nx new` - Rebuild the Nuxeo container with new/updated configuration
+* `nxpull` - pulls latest official Nuxeo Server image (follow with `nx build`)
+* `nx rebuild` - pull and build the Nuxeo image
+* `nx logs` - display the Nuxeo container logs via Docker Compose
+* `nxl` - display Nuxeo `server.log` via `tail` (mainly because of https://github.com/nuxeo-sandbox/nuxeo-presales-docker/issues/10)
+* `nx rm` - Stops and deletes the Nuxeo container
+* `nx new` - Does `rm` followed by `up`; use to take configuration changes into account
 * `nxbash` - open `bash` in Nuxeo container
 
-#### Aliases for `nuxeoctl`
+### Aliases for `nuxeoctl`
 
-(see [this page](https://doc.nuxeo.com/nxdoc/nuxeoctl-and-control-panel-usage/) for details):
+These aliases handle various executing [`nuxeoctl`](https://doc.nuxeo.com/n/is7) commands in the Nuxeo container.
 
 * `nxctl-stop` - stops Nuxeo
 * `nxctl-start` - starts Nuxeo
 * `nxctl-restart` - restarts Nuxeo
 * `nxctl-mp-list` - lists plugins
 * `nxctl-showconf` - outputs all the configuration parameters and their values
-* `nxctl-tail` - is the exception to this list, not a `nuxeoctl` command, just tailing `server.log`.
+* `nxctl-tail` - same as `nxl`
 
+### Mongo Alias
 
-### ElasticSearch Service
-
-The ElasticSearch container service prefix is `es` and can be used to manage the container state.
-
-Lifecycle commands: `es {start|stop|restart|down|rm|build|logs|pull}`
-
-### Mongo Service
-
-The Mongo container service prefix is `mongodb` and can be used to manage the container state.  The alias for the mongo client is simply `mongo`.  This alias will start a client shell from within the mongo container.
+The MongoDB container service alias is `mongodb` and can be used to manage the container state. The alias for the mongo client is simply `mongo`. This alias will start a client shell from within the mongo container.
 
 Start the mongo client: `mongo`
 
