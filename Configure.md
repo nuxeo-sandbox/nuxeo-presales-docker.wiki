@@ -5,7 +5,7 @@ The environment file `.env` is generated for your project.  The contents of the 
 Var | Description | Example Value
 --- | --- | ---
 `APPLICATION_NAME` | Your Studio Project id, used for registration.  | `nuxeo-solution`
-`PROJECT_NAME` | Your Studio Project id, used for container names. | `nuxeo-solution`
+`PROJECT_NAME` | Appended to custom image names. | `nuxeo-solution`
 `NUXEO_IMAGE` | The upstream image to use. | `docker.packages.nuxeo.com/nuxeo/nuxeo:2023`
 `CONNECT_URL` | The URL for Nuxeo Online Services, used for downloading [Nuxeo Packages](https://doc.nuxeo.com/n/ETk) | `https://connect.nuxeo.com/nuxeo/site/`
 `NUXEO_DEV` | Development mode: hot-reload and other debug functions are enabled when set to true.  | `true` / `false`
