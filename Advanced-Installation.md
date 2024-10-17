@@ -4,9 +4,9 @@ The `bootstrap.sh` script supports several environment variables. You can automa
 
 Var | Description | Example Value
 --- | --- | ---
-`NX_VERSION` | Version of Nuxeo Server to use. Tip: use minor version to install a specific hotfix (e.g. `2023.10`) | `2023`
 `NX_STUDIO` | The ID of your [Studio Project](https://connect.nuxeo.com/).  | `my-studio-project`
 `INSTALL_PACKAGES` | Flag to install packages during the image build. | `true` / `false`
+`NX_VERSION` | Version of Nuxeo Server to use. Tip: use minor version to install a specific hotfix (e.g. `2023.10`) | `2023`
 `NUXEO_PACKAGES` | A space-separated list of additional packages to install. | `nuxeo-drive`
 `FQDN` | The fully-qualified domain name of the installation host.  | `localhost`
 `STUDIO_USERNAME` | Your [Studio](https://connect.nuxeo.com/) username. | `username`
