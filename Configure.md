@@ -6,16 +6,16 @@ Var | Description | Example Value
 --- | --- | ---
 `APPLICATION_NAME` | Your Studio Project id, used for registration.  | `nuxeo-solution`
 `PROJECT_NAME` | Appended to custom image names. | `nuxeo-solution`
-`NUXEO_IMAGE` | The upstream image to use. | `docker.packages.nuxeo.com/nuxeo/nuxeo:2023`
+`NUXEO_IMAGE` | The upstream image to use. | `docker.packages.nuxeo.com/nuxeo/nuxeo:2025`
 `CONNECT_URL` | The URL for Nuxeo Online Services, used for downloading [Nuxeo Packages](https://doc.nuxeo.com/n/ETk) | `https://connect.nuxeo.com/nuxeo/site/`
 `NUXEO_DEV` | Development mode: hot-reload and other debug functions are enabled when set to true.  | `true` / `false`
 `NUXEO_PORT` | Host port for Nuxeo.  Use this port to connect to your instance (default: http://localhost:8080/). | `8080`
-`BUILD_PACKAGES` | Space-separated list of [Nuxeo Packages](https://doc.nuxeo.com/n/ETk) that will be installed when building the custom Nuxeo image. | `nuxeo-solution-0.0.0-SNAPSHOT nuxeo drive`
+`BUILD_PACKAGES` | Space-separated list of [Nuxeo Packages](https://doc.nuxeo.com/n/ETk) that will be installed when building the custom Nuxeo image. | `nuxeo-solution-0.0.0-SNAPSHOT nuxeo-drive`
 `NUXEO_PACKAGES` | Space-separated list of [Nuxeo Packages](https://doc.nuxeo.com/n/ETk) that will be installed at startup. | `nuxeo-solution-0.0.0-SNAPSHOT nuxeo-drive`
 `INSTALL_RPM` | Additional RPMs to install within your container. | `python3`
-`MONGO_VERSION` | Version of [MongoDB](https://hub.docker.com/_/mongo) to use. Must be compatible with your [Nuxeo version](https://doc.nuxeo.com/n/Fec). | `6.0`
-`OPENSEARCH_IMAGE` | Image of [OpenSearch](https://hub.docker.com/r/opensearchproject/opensearch) to use. Must be compatible with your [Nuxeo version](https://doc.nuxeo.com/n/Fec). | `opensearchproject/opensearch:1.3.11`
-`OPENSEARCH_DASHBOARDS_IMAGE` | Image of [OpenSearch Dashboards](https://hub.docker.com/r/opensearchproject/opensearch-dashboards) to use. Must be compatible with your [Nuxeo version](https://doc.nuxeo.com/n/Fec). | `opensearchproject/opensearch-dashboards:1.3.11`
+`MONGO_VERSION` | Version of [MongoDB](https://hub.docker.com/_/mongo) to use. Must be compatible with your [Nuxeo version](https://doc.nuxeo.com/n/Fec). | `8.0`
+`OPENSEARCH_IMAGE` | Image of [OpenSearch](https://hub.docker.com/r/opensearchproject/opensearch) to use. Must be compatible with your [Nuxeo version](https://doc.nuxeo.com/n/Fec). | `opensearchproject/opensearch:1.3.20`
+`OPENSEARCH_DASHBOARDS_IMAGE` | Image of [OpenSearch Dashboards](https://hub.docker.com/r/opensearchproject/opensearch-dashboards) to use. Must be compatible with your [Nuxeo version](https://doc.nuxeo.com/n/Fec). | `opensearchproject/opensearch-dashboards:1.3.20`
 `FQDN` | Fully-qualified domain name. | `localhost`
 `STUDIO_USERNAME` | Your [Nuxeo Studio](https://connect.nuxeo.com/) username.  | `your_email@company.com`
 `STUDIO_CREDENTIALS` | You NOS [token](https://doc.nuxeo.com/n/NkW). | N/A

@@ -52,7 +52,7 @@ The Nuxeo container service alias is `nx` and can be used to manage the containe
 * `nx restart` - restart the Nuxeo container
 * `nx down` - remove anything created by `up` (containers, networks, etc.)
 * `nx build` - build the Nuxeo image
-* `nx pullbuild` - build the Nuxeo image; be sure to pull the latest image (useful with wrapper tags like `2023` or `latest`)
+* `nx pullbuild` - build the Nuxeo image; be sure to pull the latest image (useful with floating tags like `2025` or `latest`)
 * `nx rebuild` - pull and build the Nuxeo image with no cache; useful when install Studio SNAPSHOTs since Docker can't know if the Studio project is changed
 * `nx logs` - display the Nuxeo container logs via Docker Compose
 * `nxl` - display Nuxeo `server.log` via `tail` (mainly because of https://github.com/nuxeo-sandbox/nuxeo-presales-docker/issues/10)
