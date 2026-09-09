@@ -35,7 +35,24 @@ You may create as many `.conf` files in the `conf` folder as you like. They are 
 
 ## Modifying docker-compose.yml
 
-You may also choose to directly modify `docker-compose.yml`; however, you may have to manually merge upstream changes if you use `git pull` to update your project repository.  We may make minor changes to support additional features and enhancements.  Please feel free to submit bugs or feature requests to https://github.com/nuxeo-sandbox/nuxeo-presales-docker/issues
+You may also choose to directly modify `docker-compose.yml`; however, you may have to manually merge upstream changes if you use `git pull` to update your project repository.
+
+### Container Logs
+
+By default, Docker keeps container output (what you see with `nxlogs` or `docker compose logs`) in a file per container, and those files grow without any limit. To avoid this, every service in `docker-compose.yml` shares a rotation policy defined by the `x-logging` anchor near the top of the file:
+
+```yaml
+x-logging: &default-logging
+  driver: "json-file"
+  options:
+    max-size: "10m"
+    max-file: "3"
+    compress: "true"
+```
+
+This keeps each container to at most `max-file` rotated files of `max-size` each (here 3 x 10 MB), with the rotated files compressed. Adjust `max-size` and `max-file` to keep more or less history, or remove the `logging: *default-logging` line from a service to opt it out. Remember: changes take effect the next time the container is recreated (`stack new`). For existing stacks, you will need to recreate the containers for the changes to take effect.
+
+
 
 ---
 
