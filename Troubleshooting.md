@@ -1,12 +1,3 @@
-# Remove JAR Names from Log Output
-
-Since LTS 2021 Nuxeo prints JAR file names in the log on each line. It makes the logs harder to read. You can disable this:
-
-* Edit `init/log4j2.xml`
-* Locate the expression `%m%n` and add `%ex` after it
-
-NB: there is an example `log4j2.xml` file in the `examples` folder that has these changes already implemented, just copy it to the `init` folder.
-
 # Updating TLS Support for Mail
 
 Nuxeo Server defaults to using TLSv1.1 for email, however TLSv1.1 is disabled in Java 11 and later. Add this to your Nuxeo conf to fix it:
