@@ -39,7 +39,7 @@ You may also choose to directly modify `docker-compose.yml`; however, you may ha
 
 ### Container Logs
 
-By default, Docker keeps container output (what you see with `nxlogs` or `docker compose logs`) in a file per container, and those files grow without any limit. To avoid this, every service in `docker-compose.yml` shares a rotation policy defined by the `x-logging` anchor near the top of the file:
+By default, Docker keeps container output (what you see with `nx logs` or `docker compose logs`) in a file per container, and those files grow without any limit. To avoid this, every service in `docker-compose.yml` shares a rotation policy defined by the `x-logging` anchor near the top of the file:
 
 ```yaml
 x-logging: &default-logging
