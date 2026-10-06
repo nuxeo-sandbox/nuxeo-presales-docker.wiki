@@ -51,9 +51,9 @@ The Nuxeo container service alias is `nx` and can be used to manage the containe
 * `nx stop` - stop the Nuxeo container
 * `nx restart` - restart the Nuxeo container
 * `nx down` - remove anything created by `up` (containers, networks, etc.)
-* `nx build` - build the Nuxeo image
-* `nx pullbuild` - build the Nuxeo image; be sure to pull the latest image (useful with floating tags like `2025` or `latest`)
-* `nx rebuild` - pull and build the Nuxeo image with no cache; useful when install Studio SNAPSHOTs since Docker can't know if the Studio project is changed
+* `nx build` - build the Nuxeo image; always reinstalls the Studio/Hyland packages (so Studio SNAPSHOT changes are picked up) while reusing the cached OS layers
+* `nx pullbuild` - like `build`, but also pull the latest base image (useful with floating tags like `2025` or `latest`)
+* `nx rebuild` - force a full `--no-cache` rebuild of every layer (incl. OS packages) on the same base image; no base pull and no volume removal, so demo data is safe
 * `nx logs` - display the Nuxeo container logs via Docker Compose
 * `nxl` - display Nuxeo `server.log` via `tail` (mainly because of https://github.com/nuxeo-sandbox/nuxeo-presales-docker/issues/10)
 * `nx rm` - Stops and deletes the Nuxeo container
