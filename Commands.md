@@ -25,13 +25,22 @@ NB: the `stack` alias generally affects all services at once. E.g. `stack stop` 
 * `stack up` - Build/create and start everything in the stack
 * `stack start` - Start existing services in the stack
 * `stack status` - Get the running status of the services in the stack. `mongo`, `opensearch`, and `dashboards` should all report “healthy”
-* `stack logs` - Tail on all of the service logs. If you need a specific service, use one of the other service commands listed below.
+* `stack logs` - Tail on all of the service logs; if you need a specific service, use one of the other service commands listed below
 * `stack stop` - Stop all running services in the stack
-* `stack restart` - Restart all stopped or running services in the stack
-* `stack down` - Remove all running or stopped containers - intermediate containers will be removed **Use with Caution**
-* CAUTION! `stack clean` - Remove all containers, all volumes, and all configuration
+* `stack restart` - Restart all services in the stack
+* `stack down` - Remove all containers and networks
+* CAUTION! `stack clean` - Remove all containers, all volumes, and all configuration; the nuclear option!
+* `stack pull` - Pull the latest version of every image
+* `stack build` - Build every image that has a build step
+* `stack rebuild` - Force a from-scratch `--no-cache` rebuild of every layer
 
-### Example
+### Examples
+
+This is where the magic happens: bringing up the entire stack with a single command:
+
+```shell
+stack up
+```
 
 This is an example of how to start a shell for a specific service - you must provide only one of `nuxeo`, `mongo`, `opensearch`, `dashboards` for the **SERVICE** argument. The **COMMAND** should be bash or whatever shell you want to run.
 
@@ -45,33 +54,32 @@ In addition to the `stack` alias documented above, there are also service-specif
 
 ### Nuxeo Service
 
-The Nuxeo container service alias is `nx` and can be used to manage the container state.
+The Nuxeo container service alias is `nx` and can be used to manage the container state. For example:
 
 * `nx start` - start the Nuxeo container
 * `nx stop` - stop the Nuxeo container
 * `nx restart` - restart the Nuxeo container
 * `nx down` - remove anything created by `up` (containers, networks, etc.)
-* `nx build` - build the Nuxeo image; always reinstalls the Studio/Hyland packages (so Studio SNAPSHOT changes are picked up) while reusing the cached OS layers
-* `nx pullbuild` - like `build`, but also pull the latest base image (useful with floating tags like `2025` or `latest`)
-* `nx rebuild` - force a full `--no-cache` rebuild of every layer (incl. OS packages) on the same base image; no base pull and no volume removal, so demo data is safe
+* `nx build` - build the Nuxeo image; always reinstalls the Studio/Hyland packages (so Studio SNAPSHOT changes are picked up) while reusing any cached OS layers
+* `nx pull` - pull the latest base image for the Nuxeo service
+* `nx rebuild` - force a full `--no-cache` rebuild of every layer (incl. OS packages) on the same base image
 * `nx logs` - display the Nuxeo container logs via Docker Compose
-* `nxl` - display Nuxeo `server.log` via `tail` (mainly because of https://github.com/nuxeo-sandbox/nuxeo-presales-docker/issues/10)
+* `nxl` - display Nuxeo `server.log` via `tail`
 * `nx rm` - Stops and deletes the Nuxeo container
 * `nx new` - Does `rm` followed by `up`; use to take configuration changes into account
 * `nxbash` - open `bash` in Nuxeo container
 
 ### Aliases for `nuxeoctl`
 
-These aliases handle various executing [`nuxeoctl`](https://doc.nuxeo.com/n/is7) commands in the Nuxeo container.
+These aliases wrap various [`nuxeoctl`](https://doc.nuxeo.com/n/is7) commands. To be clear, they execute INSIDE the container.
 
 * `nxctl-stop` - stops Nuxeo
 * `nxctl-start` - starts Nuxeo
 * `nxctl-restart` - restarts Nuxeo
 * `nxctl-mp-list` - lists plugins
 * `nxctl-showconf` - outputs all the configuration parameters and their values
-* `nxctl-tail` - same as `nxl`
 
-### Mongo Alias
+### MongoDB Service
 
 The MongoDB container service alias is `mongodb` and can be used to manage the container state. The alias for the mongo client is simply `mongo`. This alias will start a client shell from within the mongo container.
 

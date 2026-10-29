@@ -14,7 +14,7 @@ See [Adding configuration to `nuxeo.conf`](Configure#adding-configuration-to-nux
 Edit your `.env` file and add the package to `NUXEO_PACKAGES` or `BUILD_PACKAGES`. For the former, then run `nx new`. For the latter, run `nx build` and then `nx new`.
 
 # How do I get an updated version of Nuxeo (hotfixes, version release)?
-You will need to pull the latest Nuxeo image and build our custom image.  You can use `nx pullbuild` to update your image to the latest working version.  This command runs the equivalent of `nxpull` followed by `nx build`.
+You will need to pull the latest Nuxeo base image and rebuild our custom image. Run `nx pull` to fetch the latest base image, then `nx build` to rebuild on it (follow with `nx new` to recreate the container).
 
 # How do I add a custom ZIP package to my image?
 There are two ways to add a ZIP package.  You can add them to the image at build time, or deploy them at runtime.
@@ -30,7 +30,7 @@ Create a directory named “nuxeo_packages” under `${COMPOSE_DIR}`.  Then add 
 ```yml
   - "./nuxeo_packages:/opt/nuxeo/packages"
 ```
- Any ZIP / package that you copy to `${COMPOSE_DIR}/nuxeo_packages` will now be available for installation inside the container. Then, edit the environment `${COMPOSE_DIR}/.env` (run `nxenv`) to add your custom ZIP package:
+ Any ZIP / package that you copy to `${COMPOSE_DIR}/nuxeo_packages` will now be available for installation inside the container. Then, edit the environment `${COMPOSE_DIR}/.env` to add your custom ZIP package:
 
 ```
 NUXEO_PACKAGES=/opt/nuxeo/packages/mypackage.zip
