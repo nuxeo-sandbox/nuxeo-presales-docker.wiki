@@ -14,8 +14,8 @@ Var | Description | Example Value
 `NUXEO_PACKAGES` | Space-separated list of [Nuxeo Packages](https://doc.nuxeo.com/n/ETk) that will be installed at startup. | `nuxeo-solution-0.0.0-SNAPSHOT nuxeo-drive`
 `INSTALL_RPM` | Additional RPMs to install within your container. | `python3`
 `MONGO_VERSION` | Version of [MongoDB](https://hub.docker.com/_/mongo) to use. Must be compatible with your [Nuxeo version](https://doc.nuxeo.com/n/Fec). | `8.0`
-`OPENSEARCH_IMAGE` | Image of [OpenSearch](https://hub.docker.com/r/opensearchproject/opensearch) to use. Must be compatible with your [Nuxeo version](https://doc.nuxeo.com/n/Fec). | `opensearchproject/opensearch:1.3.20`
-`OPENSEARCH_DASHBOARDS_IMAGE` | Image of [OpenSearch Dashboards](https://hub.docker.com/r/opensearchproject/opensearch-dashboards) to use. Must be compatible with your [Nuxeo version](https://doc.nuxeo.com/n/Fec). | `opensearchproject/opensearch-dashboards:1.3.20`
+`OPENSEARCH_IMAGE` | Image of [OpenSearch](https://hub.docker.com/r/opensearchproject/opensearch) to use. Must be compatible with your [Nuxeo version](https://doc.nuxeo.com/n/Fec). | `opensearchproject/opensearch:2`
+`OPENSEARCH_DASHBOARDS_IMAGE` | Image of [OpenSearch Dashboards](https://hub.docker.com/r/opensearchproject/opensearch-dashboards) to use. Must be compatible with your [Nuxeo version](https://doc.nuxeo.com/n/Fec). | `opensearchproject/opensearch-dashboards:2`
 `FQDN` | Fully-qualified domain name. | `localhost`
 `STUDIO_USERNAME` | Your [Nuxeo Studio](https://connect.nuxeo.com/) username.  | `your_email@company.com`
 `STUDIO_CREDENTIALS` | You NOS [token](https://doc.nuxeo.com/n/NkW). | N/A
