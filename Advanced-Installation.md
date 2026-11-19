@@ -12,6 +12,7 @@ Var | Description | Example Value
 `STUDIO_USERNAME` | Your [Studio](https://connect.nuxeo.com/) username. | `username`
 `CREDENTIALS` | Your [Studio](https://connect.nuxeo.com/) token.  It is **not advisable** to share this value.  Let the script prompt you for your credentials.  | `s3cret`
 `NPD_BRANCH` | The branch of `nuxeo-presales-docker` (NPD) to use (useful when working on NPD) | `master`
+`USE_FFMPEG` | Flag to install ffmpeg and its codecs in the custom image. Set to `n` for a faster build if you don't need video conversions. | `n`
 
 You can also generate a shareable command line (which uses the above variables) so that others can run the same setup as you. You can use `info.sh` for this purpose.
 
