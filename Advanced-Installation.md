@@ -16,12 +16,18 @@ Var | Description | Example Value
 
 You can also generate a shareable command line (which uses the above variables) so that others can run the same setup as you. You can use `info.sh` for this purpose.
 
-### Example
+### Examples
 
-In this example, the environment variables are passed inline and will install `my-studio-project`:
+In this example, the studio project `my-studio-project` is prefilled, bootstrap will not request the value:
 
 ```bash
-FQDN=localhost NX_STUDIO=my-studio-project bash -c "$(curl -fsSL https://raw.github.com/nuxeo-sandbox/nuxeo-presales-docker/master/bootstrap.sh)"
+NX_STUDIO=my-studio-project bash -c "$(curl -fsSL https://raw.github.com/nuxeo-sandbox/nuxeo-presales-docker/master/bootstrap.sh)"
+```
+
+In this example, the ffmpeg install is skipped as well:
+
+```bash
+USE_FFMPEG=n NX_STUDIO=my-studio-project bash -c "$(curl -fsSL https://raw.github.com/nuxeo-sandbox/nuxeo-presales-docker/master/bootstrap.sh)"
 ```
 
 ---
